@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Select a Directory | CodexWeb{% endblock %}
+{% block body %}
+<main class="page page-narrow">
+  <section class="panel directory-panel" id="directory-picker" data-current-path="{{ current_path|e }}">
+    <div class="panel-header">
+      <div class="panel-copy">
+        <div class="eyebrow">Workspace Setup</div>
+        <h1>Select a Directory</h1>
+        <p class="panel-subtitle">Choose the project root, create folders, and keep the Codex workspace clean before you launch a session.</p>
+      </div>
+      {% if active_directory %}
+      <a class="ghost-link" href="{{ url_for('chat_page') }}">Back to Chat</a>
+      {% endif %}
+    </div>
+    <div class="workspace-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Mode</span>
+        <strong>Locked Workspace</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Folders Visible</span>
+        <strong>{{ folders|length }}</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Action</span>
+        <strong>Launch Codex Here</strong>
+      </div>
+    </div>
+    <div class="path-bar">
+      <span class="path-label">Current path</span>
+      <code id="current-directory-path">{{ current_path }}</code>
+    </div>
+    <div class="directory-notice{% if directory_notice %} is-visible is-{{ directory_notice.level }}{% endif %}" id="directory-notice">
+      {% if directory_notice %}{{ directory_notice.message }}{% endif %}
+    </div>
+    <div class="directory-toolbar">
+      <form class="create-folder-form" method="post" action="/create_folder" id="create-folder-form">
+        <input type="hidden" name="path" value="{{ current_path }}" id="create-folder-path">
+        <input type="text" name="folder_name" id="create-folder-name" placeholder="Create a new folder in this workspace" maxlength="120" required>
+        <button class="ghost-link" id="create-folder-submit" type="submit">New Folder</button>
+      </form>
+      <form method="post" action="{{ url_for('set_directory') }}" id="directory-form">
+        <input type="hidden" name="path" value="{{ current_path }}" id="directory-selected-path">
+        <button class="primary-button" id="directory-submit" type="submit">Use This Directory</button>
+      </form>
+    </div>
+    <div class="directory-list directory-grid" id="directory-list">
+      {% if parent_path != current_path %}
+      <a class="directory-row directory-row-parent" href="{{ url_for('directories', path=parent_path) }}" data-directory-path="{{ parent_path }}">
+        <span class="folder-icon">UP</span>
+        <span class="directory-label">Go up one level</span>
+      </a>
+      {% endif %}
+      {% for folder in folders %}
+      <div class="directory-row directory-card">
+        <a class="directory-main" href="{{ url_for('directories', path=folder.path) }}" data-directory-path="{{ folder.path }}">
+          <span class="folder-icon">DIR</span>
+          <span class="directory-text">
+            <strong>{{ folder.name }}</strong>
+            <span>{{ folder.path }}</span>
+          </span>
+        </a>
+        <form class="delete-folder-form" method="post" action="/delete_folder">
+          <input type="hidden" name="path" value="{{ folder.path }}">
+          <button class="danger-button directory-delete-button" type="submit" data-delete-path="{{ folder.path }}" data-folder-name="{{ folder.name }}">Delete</button>
+        </form>
+      </div>
+      {% else %}
+      <div class="empty-state">No folders found in this location.</div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

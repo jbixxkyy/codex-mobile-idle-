@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Terminal | CodexWeb{% endblock %}
+{% block body %}
+<main class="page">
+  <section class="chat-shell terminal-shell" id="chat-app" data-active-directory="{{ active_directory|e }}" data-running="{{ 'true' if codex_running else 'false' }}">
+    <header class="chat-header">
+      <div class="panel-copy">
+        <div class="eyebrow">Live Codex Session</div>
+        <h1 id="chat-active-directory">{{ active_directory }}</h1>
+        <p class="panel-subtitle">Prompt Codex, stream output live, and keep this machine-bound session moving from a calmer control surface.</p>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-link" href="{{ url_for('directories', path=active_directory) }}">Change Directory</a>
+        <a class="ghost-link" href="{{ url_for('editor') }}">Open Editor</a>
+        <button class="danger-button" id="end-chat-button" type="button" {% if not codex_running %}disabled{% endif %}>End Chat</button>
+      </div>
+    </header>
+    <div class="workspace-metrics chat-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Session</span>
+        <strong>{% if codex_running %}Live{% else %}Offline{% endif %}</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Surface</span>
+        <strong>Realtime Terminal</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Next Step</span>
+        <strong>Send a Prompt</strong>
+      </div>
+    </div>
+
+    <div class="terminal-frame">
+      <div class="terminal-output" id="terminal-output" data-terminal-output="{{ terminal_output|e }}">
+        <pre class="terminal-fallback" id="terminal-fallback">{{ terminal_output }}</pre>
+      </div>
+    </div>
+
+    <form class="chat-form terminal-form" method="post" action="{{ url_for('chat') }}" id="chat-form">
+      <textarea id="chat-input" name="message" rows="3" placeholder="Type a prompt for the live Codex terminal session..." required></textarea>
+      <div class="chat-form-footer">
+        <span class="form-hint" id="chat-status">{% if codex_running %}Connected to the running Codex terminal session{% else %}Start a Codex session from the directory picker first{% endif %}</span>
+        <button class="primary-button" id="chat-submit" type="submit" {% if not codex_running %}disabled{% endif %}>Send</button>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

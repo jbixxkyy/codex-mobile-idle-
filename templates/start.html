@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Start Codex | CodexWeb{% endblock %}
+{% block body %}
+<main class="center-stage start-stage">
+  <section class="hero-card hero-card-rich">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge hero-badge-strong">CodexWeb</div>
+        <h1>Start Codex</h1>
+        <p>Use your browser or phone to talk to Codex running on your computer, pick a project folder, and control the session from a cleaner web workspace.</p>
+
+        <div class="hero-actions">
+          <a class="primary-button large" href="{{ url_for('directories') }}">Start Codex</a>
+          <div class="hero-inline-note">Web control for the Codex session on your computer. Directory-first workflow. Built for local projects.</div>
+        </div>
+
+        <div class="hero-feature-row">
+          <div class="hero-feature-card">
+            <span class="feature-kicker">Session</span>
+            <strong>Codex on your computer</strong>
+            <span>Start Codex locally, keep it attached to your project folder, and control it from this web UI.</span>
+          </div>
+          <div class="hero-feature-card">
+            <span class="feature-kicker">Workspace</span>
+            <strong>Phone or browser control</strong>
+            <span>Send prompts, view output, and jump into files without sitting directly in the terminal.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+        <div class="hero-console-card">
+          <div class="console-topline">
+            <span class="console-dot"></span>
+            <span class="console-dot"></span>
+            <span class="console-dot"></span>
+          </div>
+          <div class="console-line console-line-wide"></div>
+          <div class="console-line"></div>
+          <div class="console-line console-line-accent"></div>
+          <div class="console-prompt">
+            <span class="prompt-symbol">&gt;</span>
+            <span>Start Codex and attach to project</span>
+          </div>
+        </div>
+
+        <div class="hero-signal-card hero-signal-card-top">
+          <span class="signal-label">Active Mode</span>
+          <strong>Browser to local Codex</strong>
+        </div>
+
+        <div class="hero-signal-card hero-signal-card-bottom">
+          <span class="signal-label">What It Does</span>
+          <strong>Talk to Codex running on your PC</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

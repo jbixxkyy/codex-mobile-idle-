@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Editor | CodexWeb{% endblock %}
+{% block body %}
+<main class="editor-page">
+  <aside class="editor-sidebar" id="editor-app" data-active-directory="{{ active_directory|e }}">
+    <div class="sidebar-top">
+      <div class="sidebar-top-copy">
+        <div class="eyebrow">Explorer</div>
+        <h1 id="editor-active-directory">{{ active_directory }}</h1>
+      </div>
+      <button class="ghost-link sidebar-toggle" id="editor-toggle-nav" type="button" aria-expanded="false" aria-controls="file-tree">Files</button>
+    </div>
+    <nav class="file-tree" id="file-tree">
+      {% macro render_nodes(nodes, depth=0) %}
+        {% for node in nodes %}
+          <div class="tree-node" style="--depth: {{ depth }}">
+            {% if node.is_dir %}
+            <div class="tree-folder">{{ node.name }}</div>
+            {{ render_nodes(node.children, depth + 1) }}
+            {% else %}
+            <a class="tree-file {% if node.selected %}selected{% endif %}" data-file-path="{{ node.path|e }}" href="{{ url_for('editor', path=node.path) }}">{{ node.name }}</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endmacro %}
+      {{ render_nodes(tree) }}
+    </nav>
+  </aside>
+
+  <section class="editor-main">
+    <header class="editor-header">
+      <div class="panel-copy">
+        <div class="eyebrow">Editor</div>
+        <h2 id="editor-file-label">{{ selected_path or "Select a file from the sidebar" }}</h2>
+        <p class="panel-subtitle">Inspect files inside the locked workspace, make quick edits, and push changes without leaving the Codex flow.</p>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-link" href="{{ url_for('chat_page') }}">Back to Chat</a>
+        <button class="primary-button" id="save-button" type="button" {% if not selected_path %}disabled{% endif %}>Save</button>
+      </div>
+    </header>
+    <div class="workspace-metrics editor-metrics">
+      <div class="metric-card">
+        <span class="metric-label">State</span>
+        <strong>{% if selected_path %}File Loaded{% else %}Awaiting File{% endif %}</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Editor</span>
+        <strong>Inline Workspace</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Action</span>
+        <strong>Save to Disk</strong>
+      </div>
+    </div>
+
+    <div class="editor-workspace">
+      <div class="editor-surface" data-editor-root data-language="{{ language }}">
+        <pre class="editor-highlight"><code id="editor-highlight" class="language-{{ language }}"></code></pre>
+        <textarea
+          id="editor-textarea"
+          spellcheck="false"
+          placeholder="Choose a file to start editing..."
+          {% if not selected_path %}disabled{% endif %}
+        >{{ file_content }}</textarea>
+      </div>
+    </div>
+    <input type="hidden" id="selected-path" value="{{ selected_path or '' }}">
+    <div class="save-status" id="save-status"></div>
+  </section>
+</main>
+{% endblock %}
